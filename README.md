@@ -125,11 +125,12 @@ Das klare Bild ist der Normalfall. Harte Pixel-Effekte sind selten und kurz:
 Im Test-Modus (`?dev=1`) steht in der Info-Zeile, welcher Effekt gerade wirkt
 und welche zurückgestellt sind.
 
-## Bildorte: Chiemsee, Höri, Inntal, Simssee
+## Bildorte: Chiemsee, Höri, Inntal, Simssee, Moosen
 
-Lichtzeit zeigt jeden Tag einen von vier Orten: den **Chiemsee**, die **Höri** (den Blick
+Lichtzeit zeigt jeden Tag einen von fünf Orten: den **Chiemsee**, die **Höri** (den Blick
 über den Untersee nach Steckborn in der Schweiz, vorne eine Wiese mit Hecke und eine große
-Eiche), das **Inntal** und den **Simssee**. Inntal und Simssee sind eigene Seiten (siehe unten).
+Eiche), das **Inntal**, den **Simssee** von oben und **Moosen** (Wiese, Baum und See).
+Inntal, Simssee und Moosen sind eigene Seiten (siehe unten).
 
 - **Wann welcher Ort:** Jeden Tag wird ein Ort ausgelost, alle gleich oft, aber nie
   zweimal hintereinander derselbe. Der Zufall hängt nur vom Datum ab, deshalb zeigt jedes
@@ -241,12 +242,45 @@ Beispiele: `simssee/?t=2026-11-23T16:28&wetter=klar` (Abendrot im See),
 `simssee/?t=2026-11-25T08:05&wetter=klar&mnebel=1&wind=2` (Morgennebel),
 `simssee/?t=2027-01-20T13:00&wetter=klar&eis=1` (Eisläufer).
 
+## Fünftes Bild: Moosen (eigene Seite)
+
+**Adresse:** https://maxslobster.github.io/lichtzeit/moosen/
+
+Ein Pixelbild mit eigener Engine: links ein großer Baum auf der Wiese, dahinter der Simssee
+mit den Hügeln am anderen Ufer, vorne Straße und Holzzaun. Oben rechts stehen eine
+Fallblatt-Uhr, die ab und zu ein Wort zeigt (z. B. `SERVUS`, `3 ADVENT`), und die Vorhersage
+für heute und die zwei Tage danach. Licht, Laub, Schnee, Nebel, Regen und Sterne folgen Tageszeit,
+Jahreszeit und Wetter. Dazu kommen Tiere, ein Segelboot, ein Traktor und im Advent Lichter.
+
+- **Wetter:** Open-Meteo, alle 15 Minuten. Der Wetter-Ort steht fest in der Datei
+  (`LAT`, `LON`, derselbe wie `wetter_ort`), eine Änderung in `config.json` wirkt hier nicht.
+  Ohne Netz gilt das zuletzt geladene Wetter, sonst ein zur Jahreszeit passendes.
+- **Im Orte-Wechsel** wie Inntal ein externer Ort: Lichtzeit leitet auf `moosen/` weiter,
+  beim Tageswechsel um 4:00 geht es zurück zu Lichtzeit.
+- **Am Muse:** Vollbild, Bildschirm bleibt wach, 12 Bilder/s. Die Uhr nimmt Zeit und
+  Zeitzone des Geräts.
+- **Aufbau der Datei:** Das erste Skript ist das fertige Bild, das zweite (unten) die
+  Anbindung an Lichtzeit (Tageswechsel, Fernbedienung). Kommt eine neue Fassung des
+  Bildes, nur den oberen Teil ersetzen.
+
+Test-Parameter der Moosen-Seite:
+
+| Parameter | Wirkung |
+|---|---|
+| `?t=2026-12-24T16:30` | Zeit simulieren (auch `?t=16:30`), die Uhr läuft weiter. |
+| `?speed=60` | Zeitraffer. |
+| `?wetter=schnee` | Wetter erzwingen: `klar`, `wolken`, `nebel`, `regen`, `schnee`, `sturm`, `vorwarnung`, `frost`, `regenbogen`, `tauwetter`, `gewitter`. |
+| `?wort=SERVUS` | Wort auf der Uhr zeigen. |
+| `?fps=24` | Andere Bildrate (Standard 12). |
+| `?demo=1` | Leiste „Bild wechseln“ öffnen (wie dreimal OK). |
+
 ## Dateien
 
 - `index.html` – das Kunstwerk (eine Datei, ohne Build-Werkzeuge)
 - `config.json` – Einstellungen (Ort, Orte-Wechsel, Familie, Termine, Wetter, Anzeige, Himmel, Szenen, Tafel, Christkindlmarkt)
 - `inntal/index.html` – das Inntal-Bild (eigene Seite)
 - `simssee/index.html`, `simssee/bg_sommer.jpg`, `bg_winter.jpg`, `bg_schnee.jpg` – das Simssee-Bild (eigene Seite)
+- `moosen/index.html` – das Moosen-Bild (eigene Seite)
 - `README.md` – diese Anleitung
 - `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` – damit Lichtzeit
   als App im Vollbild läuft (siehe „Als App am Muse“)
@@ -262,7 +296,7 @@ Alle veränderbaren Daten stehen in `config.json`. So änderst du sie:
 | Eintrag | Bedeutung |
 |---|---|
 | `ort` | Name und Koordinaten des Bildes. Bestimmen Sonnen- und Mondstand, Planeten und den Titel. |
-| `orte` | Wechsel der Bildorte: `wechsel` (`false` = immer Chiemsee), `gewichte` (wie oft jeder Ort ausgelost wird, z. B. `{"chiemsee": 2, "hoeri": 1, "inntal": 1, "simssee": 1}` = Chiemsee doppelt so oft; `0` oder weglassen = nie; Standard: alle 1), `feste_tage` (Datum `"JJJJ-MM-TT"` → Ort, z. B. `"2026-11-20": "simssee"`; geht allem vor). Nie zweimal hintereinander derselbe Ort (außer an den Festtagen). Bekannte Orte: `chiemsee`, `hoeri`, `inntal`, `simssee`. Unbekannte Namen werden ignoriert und in der Info-Zeile gemeldet. |
+| `orte` | Wechsel der Bildorte: `wechsel` (`false` = immer Chiemsee), `gewichte` (wie oft jeder Ort ausgelost wird, z. B. `{"chiemsee": 2, "hoeri": 1, "inntal": 1, "simssee": 1, "moosen": 1}` = Chiemsee doppelt so oft; `0` oder weglassen = nie; Standard: alle 1), `feste_tage` (Datum `"JJJJ-MM-TT"` → Ort, z. B. `"2026-11-20": "simssee"`; geht allem vor). Nie zweimal hintereinander derselbe Ort (außer an den Festtagen). Bekannte Orte: `chiemsee`, `hoeri`, `inntal`, `simssee`, `moosen`. Unbekannte Namen werden ignoriert und in der Info-Zeile gemeldet. |
 | `wetter_ort` | Name und Koordinaten (`breite`, `laenge`) für das echte Wetter, die Vorhersage, Schneemann, Eis und Föhn. Fehlt der Eintrag, gilt `ort`. Es braucht beide Koordinaten, sonst gilt ebenfalls `ort`. |
 | `familie` | Die drei Sterne. Die ersten beiden rücken am Hochzeitstag zusammen. Der dritte ist der kleine Stern: Mit `geburtsjahr` wächst er bis zum 18. Geburtstag. Am Geburtstag leuchtet der Stern golden. |
 | `hochzeitstag` | An diesem Tag leuchten die ersten beiden Sterne golden. |
@@ -521,14 +555,16 @@ den Pfeiltasten und **OK** (Klicken geht zusätzlich).
   keyCode 13, 23, 66, als Pfeile die Pfeiltasten (keyCode 37–40 und 19–22).
   Die Seite holt sich beim Laden und beim Zurückkehren den Tastatur-Fokus.
 
-**Bild wechseln:** In der obersten Reihe stehen Chiemsee, Höri, Inntal und
-Simssee. Beim Öffnen ist das aktuelle Bild gewählt. Mit Pfeil links/rechts ein
+**Bild wechseln:** In der obersten Reihe stehen Chiemsee, Höri, Inntal,
+Simssee und Moosen. Beim Öffnen ist das aktuelle Bild gewählt. Mit Pfeil links/rechts ein
 anderes wählen und OK drücken, nach einem kurzen Moment wechselt das Bild und
 die Leiste bleibt offen.
 
 - Die Wahl gilt bis zum nächsten Tageswechsel um 4:00, auch nach dem Neuladen.
   Danach gilt wieder der Plan aus `config.json`, der dadurch nicht verändert wird.
 - Vorrang: `?ort=` in der Adresse, dann die Wahl im Menü, dann der Plan.
+
+**Moosen** hat nur diese eine Reihe, ohne Szenen, Wetter und Jahreszeit.
 
 **Simssee und Inntal** haben dieselbe Leiste:
 
@@ -593,7 +629,7 @@ Adressleiste und ohne Android-Leisten, im Hochformat, mit der Adresse
    Bergen) starten.
 
 **Updates:** Seiten, Skripte und `config.json` kommen immer zuerst frisch vom
-Server (network-first), auch für Simssee und Inntal. Der Browser fragt dabei
+Server (network-first), auch für Simssee, Inntal und Moosen. Der Browser fragt dabei
 jedes Mal beim Server nach und nimmt nie blind seinen eigenen Zwischenspeicher
 (GitHub erlaubt sonst 10 Minuten).
 
@@ -627,7 +663,7 @@ Parameter werden an die Adresse angehängt: der erste mit `?`, weitere mit `&`.
 |---|---|
 | `?dev=1` | Test-Modus (dreimal OK auf der Fernbedienung öffnet ihn auch, siehe „Testleiste und Fernbedienung“): Steuerleiste (Tag, Uhrzeit, Zeitraffer, Mitternacht ansehen, Seltenheit finden), Info-Zeile mit Wetter, Ort (welcher, warum, die Orte der nächsten Tage und die Gewichte), Luftdruck-Trend und allem, was gerade aktiv ist und warum (Vorhersage, Warnleuchte, Schneemann, Eis, Föhn, Wolkenschatten, Alpenglühen, Markt, Tafel), oben rechts die Bildrate. Ein Tipp aufs Bild blendet die Steuerung aus. |
 | `?t=2026-12-24T17:30` | Zeit simulieren. Die Uhr läuft ab diesem Moment weiter. Auch möglich: `?t=17:30` (heute) oder `?t=0:00:20`. |
-| `?ort=hoeri` | Ort erzwingen (`chiemsee`, `hoeri`, `inntal` oder `simssee`; bei `inntal` und `simssee` geht es weiter auf deren Seite). Ohne `?ort` zeigt `?t=` den Ort, der zu diesem Zeitpunkt dran wäre. |
+| `?ort=hoeri` | Ort erzwingen (`chiemsee`, `hoeri`, `inntal`, `simssee` oder `moosen`; bei `inntal`, `simssee` und `moosen` geht es weiter auf deren Seite). Ohne `?ort` zeigt `?t=` den Ort, der zu diesem Zeitpunkt dran wäre. |
 | `?wind=0.9` | Höri: Windstärke für die Segler (`0` bis `1`; ab `0,15` fahren welche, je mehr, desto öfter). |
 | `?raster=`, `?fps=`, `?aufloesung=`, `?gpu=`, `?lesen=` | Anzeige für dieses Gerät, siehe „Anzeige und Leistung“. |
 | `?entdecken=0` | Die kleinen Szenen für dieses Gerät aus (`1` = an). |
@@ -666,7 +702,7 @@ Auftrag 3 (zweiter Ort Höri, Orte-Wechsel) in `gazers/abnahme/auftrag-3/`, die 
 (Inntal) in `gazers/abnahme/auftrag-4/`, die von Auftrag 5 (Simssee, täglicher Zufallswechsel) in
 `gazers/abnahme/auftrag-5/`, die von Auftrag 6 (Testleiste per Fernbedienung) in `gazers/abnahme/auftrag-6/`.
 Die Stände davor sind als Git-Tags `v-vor-fallblatt`,
-`v-vor-auftrag-2`, `v-vor-auftrag-3`, `v-vor-auftrag-4`, `v-vor-auftrag-5` und `v-vor-auftrag-6` gesichert.
+`v-vor-auftrag-2`, `v-vor-auftrag-3`, `v-vor-auftrag-4`, `v-vor-auftrag-5`, `v-vor-auftrag-6` und `v-vor-moosen` (vor dem fünften Bild) gesichert.
 
 Seit Oktober 2026 weicht das Bild bewusst vom ursprünglichen Prototyp
 `lichtzeit.html` ab: Die Pixel-Effekte sind seltener und schwächer, und es gibt

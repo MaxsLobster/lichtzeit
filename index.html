@@ -527,7 +527,8 @@ const ORTE={
     aus:{eis:true,markt:true,glocken:true,entdecken:true,extras:true,sortieren:true,gespenst:true}}, // kein Eis und Eisstock, kein Christkindlmarkt, keine Kirchenglocken, keine Entdecken-Szenen und Chiemsee-Extras (auch nicht auf der Tafel), keine Oktober-Gespenster an der Inselkirche, kein Pixel-Sortieren (verschmiert die Äste)
   // Externer Ort: kein Bildpaket, sondern eine eigene Seite. Ist er dran, leitet Lichtzeit dorthin weiter (ortWeiter); die Seite kehrt beim Tageswechsel um 4:00 zurück.
   inntal:{name:'Inntal',extern:'inntal/'},
-  simssee:{name:'Simssee',extern:'simssee/'}};
+  simssee:{name:'Simssee',extern:'simssee/'},
+  moosen:{name:'Moosen',extern:'moosen/'}};
 for(const o of Object.values(ORTE))o.pos={...ORTE.chiemsee.pos,...o.pos};
 let ORT_ID='chiemsee',OP=ORTE.chiemsee;
 
@@ -2105,7 +2106,7 @@ function applyConfig(j){const bad=[],notes=[],obj=v=>!!v&&typeof v==='object'&&!
 // ab dem 1.1. (Festtag, immer Chiemsee) Tag für Tag ausgewürfelt; jeder Tag lässt den Ort des Vortags aus (und den des Folgetags, wenn der fest steht). Gewichte aus config.json (orte gewichte):
 // höher = öfter, 0 oder fehlend = nie. Vorrang: ?ort= (erzwungen) > feste_tage aus config.json > Festtage (24.–26.12., 31.12., 1.1. Chiemsee) > Zufall.
 // Geprüft wird in jedem Bild (Tageswechsel um 4:00 auch ohne Neuladen; mit ?t= gilt der Ort dieses Zeitpunkts).
-let ORTE_CFG={wechsel:true,gewichte:{chiemsee:1,hoeri:1,inntal:1,simssee:1},feste:{}},ORT_TEST=null;const ORT_KETTE=new Map(),ORT_JETZT={k:'',grund:'',titel:''};
+let ORTE_CFG={wechsel:true,gewichte:{chiemsee:1,hoeri:1,inntal:1,simssee:1,moosen:1},feste:{}},ORT_TEST=null;const ORT_KETTE=new Map(),ORT_JETZT={k:'',grund:'',titel:''};
 const festtagOrt=x=>{const m=x.getMonth()+1,t=x.getDate();return (m===12&&((t>=24&&t<=26)||t===31))||(m===1&&t===1);};
 const isoDatum=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 function ortTag(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours()-4);return new Date(x.getFullYear(),x.getMonth(),x.getDate());} // vor 4 Uhr zählt noch der Vortag

@@ -586,10 +586,10 @@ function lZeit(art){const D=LS.szene&&L_SZ[LS.di].t?L_SZ[LS.di]:null,J=L_JZ[LS.j
 function lSzene(r){LS.di=(LS.di+r+L_SZ.length)%L_SZ.length;LS.szene=true;LS.ws=0;LS.js=0;LS.zr=false;lWerte();lZeit('szene');}
 function lLive(){LS.di=0;LS.szene=false;LS.ws=0;LS.js=0;LS.zr=false;lWerte();SIM=SIM_URL;}
 // Bild wechseln: die Wahl gilt bis zum nächsten Tageswechsel um 4:00 und ändert den Plan in config.json nicht. Kurz verzögert, damit dreimal OK zum Schließen nicht wechselt.
-const L_ORTE=[['chiemsee','Chiemsee'],['hoeri','Höri'],['inntal','Inntal'],['simssee','Simssee']],L_HIER=LEISTE_CFG.ort;
+const L_ORTE=[['chiemsee','Chiemsee'],['hoeri','Höri'],['inntal','Inntal'],['simssee','Simssee'],['moosen','Moosen']],L_HIER=LEISTE_CFG.ort;
 function lOrt(o){clearTimeout(LS.ortT);LS.wechsel=o===L_HIER?'':o;LS.ortT=setTimeout(()=>{let ok=true;try{localStorage.setItem('lichtzeit-ort-wahl',JSON.stringify({ort:o,tag:tag4(echtJetzt())}));}catch(e){ok=false;}
   if(o===L_HIER)return;try{sessionStorage.setItem('lichtzeit-leiste-offen','1');}catch(e){}const q=new URLSearchParams();for(const k of ['raster','dev'])if(Q.has(k))q.set(k,Q.get(k));if(!ok)q.set('ort',o);const s=q.toString();
-  location.replace('../'+(o==='inntal'||o==='simssee'?o+'/':'')+(s?'?'+s:''));},650);}
+  location.replace('../'+(o==='chiemsee'||o==='hoeri'?'':o+'/')+(s?'?'+s:''));},650);}
 const L_KN=[...L_ORTE.map(([o,n])=>({ort:o,txt:()=>n,an:()=>o===L_HIER,f:()=>lOrt(o)})),{txt:()=>'◀ Szene',f:()=>lSzene(-1)},{txt:()=>'Szene ▶',f:()=>lSzene(1)},
   {txt:()=>LS.zr?'Zeitraffer aus':'Tag im Zeitraffer',an:()=>LS.zr,f:()=>{LS.zr=!LS.zr;lZeit(LS.zr?'zr':'halt');}},
   {klein:'Wetter',txt:()=>L_WE[LS.ws].n,an:()=>LS.ws>0,f:()=>{LS.ws=(LS.ws+1)%L_WE.length;lWerte();}},
@@ -609,10 +609,11 @@ function lBauen(){const st=document.createElement('style');
     'background:rgba(16,22,30,.6);border-radius:calc(var(--lu)*2.6);color:#f4efe6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;cursor:default;z-index:5}'+
     '#leiste .l-info{font-weight:600;font-size:calc(var(--lu)*3.4);line-height:1.25;text-align:center;margin-bottom:calc(var(--lu)*.6)}'+
     '#leiste .l-taste{font-size:calc(var(--lu)*2.1);color:rgba(244,239,230,.62);text-align:center;margin-bottom:calc(var(--lu)*1.8)}'+
-    '#leiste .l-orte{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--lu)*1.2);margin-bottom:calc(var(--lu)*1.8)}#leiste .l-orte::before{content:"Bild wechseln";grid-column:1/-1;font-size:calc(var(--lu)*2.2);color:rgba(244,239,230,.7);text-align:center}'+
+    '#leiste .l-orte{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--lu)*1.2);margin-bottom:calc(var(--lu)*1.8)}#leiste .l-orte::before{content:"Bild wechseln";grid-column:1/-1;font-size:calc(var(--lu)*2.2);color:rgba(244,239,230,.7);text-align:center}'+
     '#leiste .l-kn{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--lu)*1.6)}'+
     '#leiste button{appearance:none;border:calc(var(--lu)*.45) solid transparent;background:rgba(255,255,255,.1);color:#f4efe6;font:600 calc(var(--lu)*3.3)/1.15 system-ui,-apple-system,"Segoe UI",sans-serif;'+
     'padding:calc(var(--lu)*1.7) calc(var(--lu)*1);border-radius:calc(var(--lu)*1.6);cursor:pointer;outline:none;transition:transform .12s,background .12s}'+
+    '#leiste .l-orte button{font-size:calc(var(--lu)*2.9);padding-left:calc(var(--lu)*.4);padding-right:calc(var(--lu)*.4)}'+
     '#leiste button small{display:block;font-size:.62em;font-weight:500;opacity:.7;margin-bottom:.15em}'+
     '#leiste button.an{color:#ffd27a}'+
     '#leiste button.wahl{background:#fff7e0;color:#14171d;border-color:#ffc23d;transform:scale(1.07);box-shadow:0 0 0 calc(var(--lu)*.7) rgba(255,194,61,.5),0 0 calc(var(--lu)*4) rgba(255,214,120,.7)}'+
